@@ -1,0 +1,129 @@
+app/service/appointments.py
+  s_18b4a6f2789f8d::t_0de3b6240ccd9a 1-186,196-477
+  s_18b4a6f2789f8d::t_657112c9a063e6 187-195
+docs/SPEC.md
+  h_14a5587cb86879 1-115
+app/service/errors.py
+  s_18b4a6f2789f8d::t_4a411d67799141 1-51
+app/service/models.py
+  s_18b4a6f2789f8d::t_5957427652f78e 1-140
+tests/conftest.py
+  s_18b4a6f2789f8d::t_89e136f230cbd9 60-74
+  s_18b4a6f2789f8d::t_9020d64b84f355 1-59,75-103
+tests/test_service.py
+  s_18b4a6f2789f8d::t_0befd2d015aa6b 1-568
+pyproject.toml
+  s_18b4a6f2789f8d::t_95003a14a3eb2f 1-3,5-17
+  s_18b4a6f2789f8d::t_49ea352964c38f 4
+app/db/pool.py
+  s_18b4a6f2789f8d::t_6a21cc73180dfd 1-127
+.env.example
+  s_18b4a6f2789f8d::t_8dcd95dc436e94 1-29
+app/service/__init__.py
+  s_18b4a6f2789f8d::t_d0122e0def1c12 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.2.0",
+  "base_commit_sha": "3df1fb07ed5518e5d2012e06fae98019d34933ba",
+  "branch": "main",
+  "prompts": {
+    "s_18b4a6f2789f8d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf855688-9ccc-434c-8f4a-5feba6894a88",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:daed6edb7e1025cd53bda2361a699b29ad861b4f8811cd2d672c47da87ca2431",
+      "total_additions": 1569,
+      "total_deletions": 10,
+      "accepted_lines": 1543,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_14a5587cb86879": {
+      "author": "Jahnavi Anusha <shanmukharj1343@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_18b4a6f2789f8d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf855688-9ccc-434c-8f4a-5feba6894a88",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:daed6edb7e1025cd53bda2361a699b29ad861b4f8811cd2d672c47da87ca2431",
+      "stats": {
+        "total_additions": 1569,
+        "total_deletions": 10,
+        "accepted_lines": 1543,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 29,
+            "total_deletions": 0,
+            "accepted_lines": 29,
+            "overriden_lines": 0
+          },
+          "app/db/pool.py": {
+            "total_additions": 127,
+            "total_deletions": 0,
+            "accepted_lines": 127,
+            "overriden_lines": 0
+          },
+          "app/service/__init__.py": {
+            "total_additions": 31,
+            "total_deletions": 0,
+            "accepted_lines": 31,
+            "overriden_lines": 0
+          },
+          "app/service/appointments.py": {
+            "total_additions": 477,
+            "total_deletions": 0,
+            "accepted_lines": 477,
+            "overriden_lines": 0
+          },
+          "app/service/errors.py": {
+            "total_additions": 51,
+            "total_deletions": 0,
+            "accepted_lines": 51,
+            "overriden_lines": 0
+          },
+          "app/service/models.py": {
+            "total_additions": 140,
+            "total_deletions": 0,
+            "accepted_lines": 140,
+            "overriden_lines": 0
+          },
+          "docs/CLAUDE.md": {
+            "total_additions": 16,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          },
+          "pyproject.toml": {
+            "total_additions": 18,
+            "total_deletions": 1,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          "tests/conftest.py": {
+            "total_additions": 103,
+            "total_deletions": 0,
+            "accepted_lines": 103,
+            "overriden_lines": 0
+          },
+          "tests/test_service.py": {
+            "total_additions": 577,
+            "total_deletions": 9,
+            "accepted_lines": 568,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
