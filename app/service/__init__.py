@@ -12,6 +12,7 @@ from .appointments import (
     remove_member,
     reschedule,
 )
+from .readonly_query import run_readonly_query
 from .errors import ConflictError, NotFoundError, ServiceError, ValidationError
 from .models import (
     Appointment,
@@ -21,6 +22,8 @@ from .models import (
     ListAppointmentsIn,
     MemberBody,
     MemberChangeIn,
+    ReadOnlyQueryIn,
+    ReadOnlyQueryResult,
     RescheduleAppointmentIn,
     RescheduleBody,
 )
@@ -30,6 +33,7 @@ list = list_appointments  # noqa: A001
 
 __all__ = [
     "book", "book_idempotent", "BookResult", "health", "cancel", "reschedule", "add_member", "remove_member", "get", "list", "list_appointments",
+    "run_readonly_query", "ReadOnlyQueryIn", "ReadOnlyQueryResult",
     "Appointment", "BookAppointmentIn", "CancelAppointmentIn", "GetAppointmentIn",
     "ListAppointmentsIn", "MemberBody", "MemberChangeIn", "RescheduleAppointmentIn", "RescheduleBody",
     "ServiceError", "ConflictError", "NotFoundError", "ValidationError",

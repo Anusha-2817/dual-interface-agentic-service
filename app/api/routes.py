@@ -15,6 +15,8 @@ from app.service.models import (
     BookAppointmentIn,
     ListAppointmentsIn,
     MemberBody,
+    ReadOnlyQueryIn,
+    ReadOnlyQueryResult,
     RescheduleBody,
 )
 
@@ -68,6 +70,15 @@ def add_member(appointment_id: UUID, body: MemberBody) -> Appointment:
 @router.delete("/{appointment_id}/members/{user_id}", response_model=Appointment)
 def remove_member(appointment_id: UUID, user_id: UUID) -> Appointment:
     return service.remove_member({"appointment_id": appointment_id, "user_id": user_id}, actor=REST_ACTOR)
+
+
+query_router = APIRouter(tags=["read-only query"])
+
+
+@query_router.post("/query", response_model=ReadOnlyQueryResult)
+def run_readonly_query(body: ReadOnlyQueryIn) -> ReadOnlyQueryResult:
+    """Run one validated SELECT on the read-only role. See app/service/readonly_query.py."""
+    return service.run_readonly_query(body, actor=REST_ACTOR)
 
 
 health_router = APIRouter(tags=["health"])

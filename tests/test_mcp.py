@@ -23,6 +23,7 @@ EXPECTED_TOOLS = {
     "remove_member",
     "get_appointment",
     "list_appointments",
+    "run_readonly_query",
 }
 
 

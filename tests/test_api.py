@@ -56,6 +56,19 @@ def test_health_needs_no_key(anon_client):
     assert r.json() == {"status": "ok", "database": "ok"}
 
 
+@pytest.mark.parametrize("path", ["/docs", "/openapi.json"])
+def test_docs_need_no_key(anon_client, path):
+    r = anon_client.get(path)
+    assert r.status_code == 200, r.text
+    if path == "/openapi.json":
+        assert "/appointments" in r.json()["paths"]
+
+
+@pytest.mark.parametrize("path", ["/docs/", "/openapi.json/", "/docsx", "/redoc", "/docs/oauth2-redirect"])
+def test_only_exact_doc_paths_are_public(anon_client, path):
+    assert anon_client.get(path).status_code == 401
+
+
 # ---------------------------------------------------------------------------
 # book
 # ---------------------------------------------------------------------------
@@ -289,6 +302,7 @@ def _all_routes(appt_id, user_id):
         ("POST", f"/appointments/{appt_id}/reschedule", resched),
         ("POST", f"/appointments/{appt_id}/members", {"user_id": str(user_id)}),
         ("DELETE", f"/appointments/{appt_id}/members/{user_id}", None),
+        ("POST", "/query", {"sql": "SELECT 1"}),
         ("POST", "/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}),
     ]
 

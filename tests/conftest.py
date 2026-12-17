@@ -1,8 +1,16 @@
 """Test fixtures. Tests run against the real Postgres from docker compose.
 
 Start it first:  docker compose up -d db
-The service layer uses DATABASE_URL (app_rw). DATABASE_ADMIN_URL is used only
-here, to reset tables and create users between tests.
+
+Tests never touch the main (demo) database. At session start this file
+derives a separate test database from the configured URLs (TEST_DATABASE_NAME,
+default "<main db>_test"), drops and recreates it, and loads db/schema.sql into
+it. The roles from db/roles.sql are cluster-wide and are reused. If any URL the
+tests would use does not name a database ending in "_test", the run is refused.
+
+The service layer uses DATABASE_URL (app_rw) and DATABASE_URL_RO (app_ro).
+DATABASE_ADMIN_URL is used only here, to create the test database, reset
+tables and create users between tests.
 """
 
 from __future__ import annotations
@@ -13,13 +21,19 @@ from pathlib import Path
 
 import psycopg
 import pytest
+from psycopg import sql
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from psycopg.rows import dict_row
 
 from app.db.pool import close_pools, get_pool
 
+ROOT = Path(__file__).resolve().parent.parent
+SCHEMA_FILE = ROOT / "db" / "schema.sql"
+_URL_VARS = ("DATABASE_URL", "DATABASE_URL_RO", "DATABASE_ADMIN_URL")
+
 
 def _load_dotenv() -> None:
-    env = Path(__file__).resolve().parent.parent / ".env"
+    env = ROOT / ".env"
     if not env.exists():
         return
     for line in env.read_text(encoding="utf-8").splitlines():
@@ -31,6 +45,67 @@ def _load_dotenv() -> None:
 
 
 _load_dotenv()
+
+
+def _dbname(url: str) -> str:
+    return conninfo_to_dict(url).get("dbname", "")
+
+
+def _with_dbname(url: str, dbname: str) -> str:
+    return make_conninfo(url, dbname=dbname)
+
+
+def _point_env_at_test_db() -> str:
+    """Rewrite the DB URLs in os.environ to the test database; return its name.
+
+    Runs at import time, before any pool exists, so nothing in the app can
+    connect to the main database during the test run.
+    """
+    missing = [v for v in _URL_VARS if not os.environ.get(v)]
+    if missing:
+        pytest.exit(f"{', '.join(missing)} not set (copy .env.example to .env)", returncode=2)
+    main_db = _dbname(os.environ["DATABASE_URL"]) or "scheduler"
+    test_db = os.environ.get("TEST_DATABASE_NAME") or (
+        main_db if main_db.endswith("_test") else f"{main_db}_test"
+    )
+    for var in _URL_VARS:
+        os.environ[var] = _with_dbname(os.environ[var], test_db)
+    _refuse_unless_test_db()
+    return test_db
+
+
+def _refuse_unless_test_db() -> None:
+    for var in _URL_VARS:
+        name = _dbname(os.environ[var])
+        if not name.endswith("_test"):
+            pytest.exit(
+                f"refusing to run tests: {var} points at database {name!r}, "
+                "whose name does not end in '_test'",
+                returncode=2,
+            )
+
+
+TEST_DB = _point_env_at_test_db()
+
+
+def _create_test_database() -> None:
+    admin_url = os.environ["DATABASE_ADMIN_URL"]
+    # Connect to the maintenance database to (re)create the test database.
+    try:
+        with psycopg.connect(_with_dbname(admin_url, "postgres"), autocommit=True, connect_timeout=5) as conn:
+            # Identifiers cannot be bound parameters; sql.Identifier quotes them safely.
+            conn.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(sql.Identifier(TEST_DB)))
+            conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(TEST_DB)))
+    except psycopg.OperationalError as exc:
+        pytest.exit(f"cannot reach Postgres; run `docker compose up -d db` first ({exc})", returncode=2)
+    with psycopg.connect(admin_url, autocommit=True, connect_timeout=5) as conn:
+        # A static file from the repo, no parameters: run as one script.
+        conn.execute(SCHEMA_FILE.read_text(encoding="utf-8"))
+
+
+def pytest_sessionstart(session) -> None:
+    _refuse_unless_test_db()  # again, in case anything changed the environment
+    _create_test_database()
 
 _TABLES = (
     "audit_log, appointment_members, appointments, agent_steps, messages, "

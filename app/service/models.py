@@ -7,7 +7,7 @@ offset (naive datetimes are refused), and they are normalised to UTC.
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -17,6 +17,10 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    StrictBool,
+    StrictFloat,
+    StrictInt,
+    StrictStr,
     field_validator,
     model_validator,
 )
@@ -129,6 +133,43 @@ class ListAppointmentsIn(_Input):
         if self.window_start and self.window_end and self.window_end <= self.window_start:
             raise ValueError("window_end must be after window_start")
         return self
+
+
+MAX_QUERY_ROWS = 500
+MAX_QUERY_PARAMS = 50
+
+# Values for $1, $2, ...: scalars only. Strict types, so "5" stays a string and
+# true is not read as 1. Postgres infers each parameter's type from the query.
+QueryParam = StrictBool | StrictInt | StrictFloat | Annotated[StrictStr, Field(max_length=2000)] | None
+
+
+class ReadOnlyQueryIn(BaseModel):
+    """Arguments of the read-only query tool."""
+
+    # Whitespace is kept as given: the SQL text is audited verbatim.
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    sql: str = Field(
+        min_length=1,
+        max_length=10_000,
+        description=(
+            "One SELECT over users, appointments, appointment_members. "
+            "Use $1, $2, ... for values and pass them in params."
+        ),
+    )
+    params: list[QueryParam] = Field(default_factory=list, max_length=MAX_QUERY_PARAMS)
+    max_rows: int = Field(default=100, ge=1, le=MAX_QUERY_ROWS)
+
+
+class ReadOnlyQueryResult(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    columns: list[str]
+    rows: list[dict[str, Any]]
+    row_count: int
+    truncated: bool  # True if the query had more rows than max_rows
+    max_rows: int
+    executed_sql: str  # the normalised SQL that ran, with the LIMIT applied
 
 
 class Appointment(BaseModel):

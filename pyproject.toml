@@ -10,6 +10,8 @@ dependencies = [
     "uvicorn>=0.58",
     # 2.x: FastMCP is named MCPServer. app/mcp/server.py uses its Tool/FuncMetadata classes.
     "mcp>=2.3,<3",
+    # SQL parser for the read-only query guardrail (app/guardrails/sql_validator.py).
+    "sqlglot>=30.4,<31",
 ]
 
 [project.optional-dependencies]

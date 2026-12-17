@@ -15,7 +15,11 @@ services:
       # Bound to localhost only; the host port defaults to 5433 to avoid a local Postgres.
       - "127.0.0.1:${DB_HOST_PORT:-5433}:5432"
     volumes:
-      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      # Run in name order, once, on the first start of an empty volume, and
+      # only against POSTGRES_DB. The test database never gets the demo seed.
+      - ./db/roles.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/02-schema.sql:ro
+      - ./db/seed_demo.sql:/docker-entrypoint-initdb.d/03-seed_demo.sql:ro
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       # -h 127.0.0.1 so the check only passes once the real server (not the

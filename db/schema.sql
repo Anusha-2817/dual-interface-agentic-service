@@ -1,28 +1,9 @@
--- Schema, roles and grants for the appointment scheduling service.
--- Runs once, as the Postgres superuser, from /docker-entrypoint-initdb.d.
--- Role passwords come from the container environment (APP_RW_PASSWORD,
--- APP_RO_PASSWORD) through psql's \getenv, so none are hardcoded here.
-
-\set ON_ERROR_STOP on
-
-\getenv app_rw_password APP_RW_PASSWORD
-\getenv app_ro_password APP_RO_PASSWORD
+-- Schema and grants for the appointment scheduling service, for one database.
+-- Plain SQL (no psql meta-commands), so it can be loaded both by the Postgres
+-- container on first start and by the test suite into the test database.
+-- Expects the roles from roles.sql to exist.
 
 CREATE EXTENSION IF NOT EXISTS btree_gist;
-
--- ---------------------------------------------------------------------------
--- Roles
--- ---------------------------------------------------------------------------
-CREATE ROLE app_rw LOGIN PASSWORD :'app_rw_password';
-CREATE ROLE app_ro LOGIN PASSWORD :'app_ro_password';
-
--- Defense in depth for the read-only role: every transaction is read-only and
--- bounded in time, even if a caller forgets to say so.
-ALTER ROLE app_ro SET default_transaction_read_only = on;
-ALTER ROLE app_ro SET statement_timeout = '5s';
-ALTER ROLE app_rw SET statement_timeout = '15s';
-ALTER ROLE app_rw SET timezone = 'UTC';
-ALTER ROLE app_ro SET timezone = 'UTC';
 
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 GRANT USAGE ON SCHEMA public TO app_rw, app_ro;

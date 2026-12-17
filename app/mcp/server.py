@@ -36,6 +36,7 @@ from app.service.models import (
     GetAppointmentIn,
     ListAppointmentsIn,
     MemberChangeIn,
+    ReadOnlyQueryIn,
     RescheduleAppointmentIn,
 )
 
@@ -177,6 +178,19 @@ def _tools() -> list[Tool]:
             ),
             input_model=ListAppointmentsIn,
             call=lambda a: {"appointments": [_appointment(x) for x in service.list_appointments(a)]},
+            annotations=read,
+        ),
+        _make_tool(
+            name="run_readonly_query",
+            description=(
+                "Run one read-only SQL SELECT (PostgreSQL) over the tables users, appointments and "
+                "appointment_members. Pass values as $1, $2, ... placeholders with a params list, "
+                "never inside the SQL text. Writes, multiple statements, locking clauses and system "
+                "functions are rejected. Returns at most max_rows rows (default 100, max 500) and a "
+                "truncated flag. appointments.during is a tstzrange [start, end) in UTC."
+            ),
+            input_model=ReadOnlyQueryIn,
+            call=lambda a: service.run_readonly_query(a, actor=MCP_ACTOR).model_dump(mode="json"),
             annotations=read,
         ),
     ]
