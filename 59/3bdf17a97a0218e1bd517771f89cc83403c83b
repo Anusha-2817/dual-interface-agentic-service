@@ -1,0 +1,154 @@
+app/service/health.py
+  s_6837ea68be1ebb::t_30d56a4720fca5 1-17
+app/mcp/server.py
+  s_6837ea68be1ebb::t_e5d359dd509636 1-224
+pyproject.toml
+  s_6837ea68be1ebb::t_e2d9445efdd7d9 9-12,16
+tests/test_api.py
+  s_6837ea68be1ebb::t_445fec91ebe882 1-375,377-403
+  s_6837ea68be1ebb::t_41bf27f606f0d0 376
+.env.example
+  s_6837ea68be1ebb::t_e2d9445efdd7d9 30-39
+app/api/main.py
+  s_6837ea68be1ebb::t_2126590d581692 1-59
+app/service/models.py
+  s_6837ea68be1ebb::t_ae06657b311c1e 95-97,101,103-107,111-112
+app/service/__init__.py
+  s_6837ea68be1ebb::t_020517206e4283 3,5,8,22,25,32,34
+app/api/auth.py
+  s_6837ea68be1ebb::t_2126590d581692 1-49
+app/api/errors.py
+  s_6837ea68be1ebb::t_2126590d581692 1-73
+app/service/appointments.py
+  s_6837ea68be1ebb::t_30d56a4720fca5 18-20,22,47,49,142-161,313-331,352-379,382-432
+app/api/routes.py
+  s_6837ea68be1ebb::t_2126590d581692 1-80
+tests/conftest.py
+  s_6837ea68be1ebb::t_750d133c229a3f 104-160
+tests/test_mcp.py
+  s_6837ea68be1ebb::t_eb71a2e650f1c2 1-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.2.0",
+  "base_commit_sha": "593bdf17a97a0218e1bd517771f89cc83403c83b",
+  "branch": "main",
+  "prompts": {
+    "s_6837ea68be1ebb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84524c49-4719-4e7d-87fe-84046cc57237",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:e4da61ab1a7c31b2d1263008435cbbf8d718fa84538337240f2e1b20a770890c",
+      "total_additions": 1284,
+      "total_deletions": 27,
+      "accepted_lines": 1814,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_6837ea68be1ebb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84524c49-4719-4e7d-87fe-84046cc57237",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:e4da61ab1a7c31b2d1263008435cbbf8d718fa84538337240f2e1b20a770890c",
+      "stats": {
+        "total_additions": 1284,
+        "total_deletions": 27,
+        "accepted_lines": 1814,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 10,
+            "total_deletions": 0,
+            "accepted_lines": 39,
+            "overriden_lines": 0
+          },
+          "app/api/auth.py": {
+            "total_additions": 49,
+            "total_deletions": 0,
+            "accepted_lines": 49,
+            "overriden_lines": 0
+          },
+          "app/api/errors.py": {
+            "total_additions": 73,
+            "total_deletions": 0,
+            "accepted_lines": 73,
+            "overriden_lines": 0
+          },
+          "app/api/main.py": {
+            "total_additions": 59,
+            "total_deletions": 0,
+            "accepted_lines": 59,
+            "overriden_lines": 0
+          },
+          "app/api/routes.py": {
+            "total_additions": 80,
+            "total_deletions": 0,
+            "accepted_lines": 80,
+            "overriden_lines": 0
+          },
+          "app/mcp/server.py": {
+            "total_additions": 224,
+            "total_deletions": 0,
+            "accepted_lines": 224,
+            "overriden_lines": 0
+          },
+          "app/service/__init__.py": {
+            "total_additions": 7,
+            "total_deletions": 2,
+            "accepted_lines": 36,
+            "overriden_lines": 0
+          },
+          "app/service/appointments.py": {
+            "total_additions": 124,
+            "total_deletions": 20,
+            "accepted_lines": 581,
+            "overriden_lines": 0
+          },
+          "app/service/health.py": {
+            "total_additions": 17,
+            "total_deletions": 0,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          "app/service/models.py": {
+            "total_additions": 13,
+            "total_deletions": 3,
+            "accepted_lines": 13,
+            "overriden_lines": 0
+          },
+          "pyproject.toml": {
+            "total_additions": 5,
+            "total_deletions": 1,
+            "accepted_lines": 21,
+            "overriden_lines": 0
+          },
+          "tests/conftest.py": {
+            "total_additions": 57,
+            "total_deletions": 0,
+            "accepted_lines": 57,
+            "overriden_lines": 0
+          },
+          "tests/test_api.py": {
+            "total_additions": 404,
+            "total_deletions": 1,
+            "accepted_lines": 403,
+            "overriden_lines": 0
+          },
+          "tests/test_mcp.py": {
+            "total_additions": 162,
+            "total_deletions": 0,
+            "accepted_lines": 162,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
