@@ -1,8 +1,11 @@
 """Shared service layer. REST and MCP are thin wrappers over these functions."""
 
+from . import health
 from .appointments import (
+    BookResult,
     add_member,
     book,
+    book_idempotent,
     cancel,
     get,
     list_appointments,
@@ -16,16 +19,18 @@ from .models import (
     CancelAppointmentIn,
     GetAppointmentIn,
     ListAppointmentsIn,
+    MemberBody,
     MemberChangeIn,
     RescheduleAppointmentIn,
+    RescheduleBody,
 )
 
 # `list` is the spec's name; exported as an alias so the builtin is not shadowed inside the package.
 list = list_appointments  # noqa: A001
 
 __all__ = [
-    "book", "cancel", "reschedule", "add_member", "remove_member", "get", "list", "list_appointments",
+    "book", "book_idempotent", "BookResult", "health", "cancel", "reschedule", "add_member", "remove_member", "get", "list", "list_appointments",
     "Appointment", "BookAppointmentIn", "CancelAppointmentIn", "GetAppointmentIn",
-    "ListAppointmentsIn", "MemberChangeIn", "RescheduleAppointmentIn",
+    "ListAppointmentsIn", "MemberBody", "MemberChangeIn", "RescheduleAppointmentIn", "RescheduleBody",
     "ServiceError", "ConflictError", "NotFoundError", "ValidationError",
 ]

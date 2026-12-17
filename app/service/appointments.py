@@ -15,7 +15,11 @@ requests for the same person are serialised.
 
 from __future__ import annotations
 
+import hashlib
+import json
+import re
 from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Iterator, Mapping, TypeVar
 from uuid import UUID
@@ -40,7 +44,9 @@ from .models import (
 )
 
 __all__ = [
+    "BookResult",
     "book",
+    "book_idempotent",
     "cancel",
     "reschedule",
     "add_member",
@@ -132,6 +138,26 @@ WHERE id = %(id)s
 """
 
 _TOUCH = "UPDATE appointments SET updated_at = now() WHERE id = %(id)s"
+
+# Idempotency. The key row is inserted in the booking's own transaction, so a
+# concurrent request with the same key blocks on it until this one commits (and
+# then sees the stored result) or rolls back (and then books itself).
+_CLAIM_IDEMPOTENCY_KEY = """
+INSERT INTO idempotency_keys (scope, key, request_hash)
+VALUES (%(scope)s, %(key)s, %(request_hash)s)
+ON CONFLICT (scope, key) DO NOTHING
+RETURNING key
+"""
+
+_GET_IDEMPOTENCY_KEY = """
+SELECT request_hash, status, response FROM idempotency_keys
+WHERE scope = %(scope)s AND key = %(key)s
+"""
+
+_COMPLETE_IDEMPOTENCY_KEY = """
+UPDATE idempotency_keys SET status = 'completed', response = %(response)s
+WHERE scope = %(scope)s AND key = %(key)s
+"""
 
 _INSERT_AUDIT = """
 INSERT INTO audit_log (actor, action, entity_type, entity_id, before, after)
@@ -284,6 +310,25 @@ def _audit(
     )
 
 
+_IDEMPOTENCY_KEY_RE = re.compile(r"[\x21-\x7e]{1,200}")  # printable ASCII, no spaces
+
+
+def _check_idempotency_key(key: Any) -> str:
+    if not isinstance(key, str) or not _IDEMPOTENCY_KEY_RE.fullmatch(key):
+        raise ValidationError(
+            "idempotency key must be 1-200 printable ASCII characters without spaces",
+            details=[{"loc": ["idempotency_key"], "msg": "invalid idempotency key", "type": "value_error"}],
+        )
+    return key
+
+
+def _request_hash(data: pydantic.BaseModel) -> str:
+    # Hash of the validated, UTC-normalised input: two payloads that mean the
+    # same booking (e.g. the same instant in different offsets) hash equal.
+    canonical = json.dumps(data.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 def _must_load(conn: psycopg.Connection, appointment_id: UUID) -> Appointment:
     appt = _load(conn, appointment_id)
     if appt is None:  # only possible if the row vanished mid-transaction
@@ -304,28 +349,87 @@ def book(
     """Create an appointment for an organizer, optionally with members."""
     actor = _check_actor(actor)
     data = _parse(BookAppointmentIn, payload)
-    participants = [data.organizer_id, *data.member_ids]
+    with _transaction(pool) as conn:
+        return _book_in(conn, data, actor)
+
+
+@dataclass(frozen=True)
+class BookResult:
+    appointment: Appointment
+    replayed: bool  # True when the stored result of an earlier request was returned
+
+
+def book_idempotent(
+    payload: BookAppointmentIn | Mapping[str, Any],
+    *,
+    actor: str,
+    idempotency_key: str,
+    pool: ConnectionPool | None = None,
+) -> BookResult:
+    """Book at most once per idempotency key.
+
+    Same key and same payload returns the stored appointment (replayed=True).
+    Same key and a different payload raises ConflictError(idempotency_key_reused).
+    A failed booking stores nothing, so the key can be retried.
+    """
+    actor = _check_actor(actor)
+    key = _check_idempotency_key(idempotency_key)
+    data = _parse(BookAppointmentIn, payload)
+    ref = {"scope": "book", "key": key}
+    request_hash = _request_hash(data)
 
     with _transaction(pool) as conn:
-        _lock_users(conn, participants)
-        _check_conflicts(conn, participants, data.start, data.end)
-        row = conn.execute(
-            _INSERT_APPOINTMENT,
-            {
-                "organizer_id": data.organizer_id,
-                "title": data.title,
-                "description": data.description,
-                "start": data.start,
-                "end": data.end,
-                "timezone": data.timezone,
-            },
-        ).fetchone()
-        appointment_id = row["id"]
-        if data.member_ids:
-            with conn.cursor() as cur:
-                cur.executemany(_INSERT_MEMBER, [(appointment_id, uid) for uid in data.member_ids])
-        after = _must_load(conn, appointment_id)
-        _audit(conn, actor=actor, action="appointment.book", entity_id=appointment_id, before=None, after=after)
+        claimed = conn.execute(_CLAIM_IDEMPOTENCY_KEY, {**ref, "request_hash": request_hash}).fetchone()
+        if claimed is None:
+            stored = conn.execute(_GET_IDEMPOTENCY_KEY, ref).fetchone()
+            if stored is None:  # the holder's row vanished between our two statements
+                raise ConflictError(
+                    "the request collided with a concurrent change; retry it",
+                    code="concurrent_update",
+                )
+            if stored["request_hash"] != request_hash:
+                raise ConflictError(
+                    "this idempotency key was already used with a different payload",
+                    code="idempotency_key_reused",
+                    details={"idempotency_key": key},
+                )
+            if stored["status"] != "completed":
+                raise ConflictError(
+                    "a request with this idempotency key is still in progress",
+                    code="idempotency_in_progress",
+                    details={"idempotency_key": key},
+                )
+            return BookResult(Appointment.model_validate(stored["response"]), replayed=True)
+
+        appointment = _book_in(conn, data, actor)
+        conn.execute(
+            _COMPLETE_IDEMPOTENCY_KEY,
+            {**ref, "response": Jsonb(appointment.model_dump(mode="json"))},
+        )
+    return BookResult(appointment, replayed=False)
+
+
+def _book_in(conn: psycopg.Connection, data: BookAppointmentIn, actor: str) -> Appointment:
+    participants = [data.organizer_id, *data.member_ids]
+    _lock_users(conn, participants)
+    _check_conflicts(conn, participants, data.start, data.end)
+    row = conn.execute(
+        _INSERT_APPOINTMENT,
+        {
+            "organizer_id": data.organizer_id,
+            "title": data.title,
+            "description": data.description,
+            "start": data.start,
+            "end": data.end,
+            "timezone": data.timezone,
+        },
+    ).fetchone()
+    appointment_id = row["id"]
+    if data.member_ids:
+        with conn.cursor() as cur:
+            cur.executemany(_INSERT_MEMBER, [(appointment_id, uid) for uid in data.member_ids])
+    after = _must_load(conn, appointment_id)
+    _audit(conn, actor=actor, action="appointment.book", entity_id=appointment_id, before=None, after=after)
     return after
 
 

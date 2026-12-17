@@ -92,14 +92,24 @@ class CancelAppointmentIn(_Input):
     appointment_id: UUID
 
 
-class RescheduleAppointmentIn(_TimeWindow):
-    appointment_id: UUID
+class RescheduleBody(_TimeWindow):
+    """Reschedule fields other than the appointment id (REST takes the id from the path)."""
+
     timezone: TimeZoneName | None = None  # keep the current zone when omitted
 
 
-class MemberChangeIn(_Input):
+class RescheduleAppointmentIn(RescheduleBody):
     appointment_id: UUID
+
+
+class MemberBody(_Input):
+    """Member fields other than the appointment id (REST takes the id from the path)."""
+
     user_id: UUID
+
+
+class MemberChangeIn(MemberBody):
+    appointment_id: UUID
 
 
 class GetAppointmentIn(_Input):

@@ -6,10 +6,14 @@ dependencies = [
     "psycopg[binary,pool]>=3.2",
     "pydantic>=2.7",
     "tzdata>=2024.1",
+    "fastapi>=0.168",
+    "uvicorn>=0.58",
+    # 2.x: FastMCP is named MCPServer. app/mcp/server.py uses its Tool/FuncMetadata classes.
+    "mcp>=2.3,<3",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "httpx>=0.28"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

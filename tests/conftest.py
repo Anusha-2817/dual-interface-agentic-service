@@ -101,3 +101,60 @@ def audit_rows(admin_conn):
         ).fetchall()
 
     return _rows
+
+
+# ---------------------------------------------------------------------------
+# Live HTTP server for REST and MCP tests
+# ---------------------------------------------------------------------------
+
+TEST_API_KEY = "test-api-key-0123456789"
+
+
+@pytest.fixture(scope="session")
+def api_key() -> str:
+    return TEST_API_KEY
+
+
+@pytest.fixture(scope="session")
+def live_server(api_key):
+    """The real app (REST + /mcp) served by uvicorn on a free local port."""
+    import socket
+    import threading
+    import time
+
+    import uvicorn
+
+    from app.api.main import create_app
+
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+
+    config = uvicorn.Config(create_app(api_key=api_key), host="127.0.0.1", port=port, log_level="warning", lifespan="on")
+    server = uvicorn.Server(config)
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    deadline = time.monotonic() + 15
+    while not server.started:
+        if time.monotonic() > deadline or not thread.is_alive():
+            pytest.fail("the test server did not start")
+        time.sleep(0.05)
+    yield f"http://127.0.0.1:{port}"
+    server.should_exit = True
+    thread.join(timeout=10)
+
+
+@pytest.fixture
+def client(live_server, api_key):
+    import httpx
+
+    with httpx.Client(base_url=live_server, headers={"X-API-Key": api_key}, timeout=15) as c:
+        yield c
+
+
+@pytest.fixture
+def anon_client(live_server):
+    import httpx
+
+    with httpx.Client(base_url=live_server, timeout=15) as c:
+        yield c
