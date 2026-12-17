@@ -1,0 +1,254 @@
+app/service/readonly_query.py
+  s_cc18f2c7807ce0::t_9295ebe563bcd4 1-188
+tests/test_mcp.py
+  s_cc18f2c7807ce0::t_38351bf1caa910 26
+.env.example
+  s_cc18f2c7807ce0::t_62ac67d8629e88 41-43
+db/schema.sql
+  s_cc18f2c7807ce0::t_d85abebd08ca07 1-136
+pyproject.toml
+  s_cc18f2c7807ce0::t_c048dd00d03daf 13-14
+evals/common.py
+  s_cc18f2c7807ce0::t_c689dda540e79b 1-212
+evals/group_a/__init__.py
+  s_cc18f2c7807ce0::t_dd90f0c78b1606 1
+docker-compose.yml
+  s_cc18f2c7807ce0::t_cb388c719bd0a0 18-22
+evals/group_a/eval_double_booking.py
+  s_cc18f2c7807ce0::t_dd90f0c78b1606 1-74
+app/service/models.py
+  s_cc18f2c7807ce0::t_0664892a25d77a 138-174
+app/guardrails/sql_validator.py
+  s_cc18f2c7807ce0::t_df597c7f80eb01 1-266
+tests/conftest.py
+  s_cc18f2c7807ce0::t_24bd9366e61d24 4-13,24-25,30-33,36,49-108
+tests/test_sql_validator.py
+  s_cc18f2c7807ce0::t_d9f3914b2f17bd 1-329
+evals/group_a/eval_idempotency.py
+  s_cc18f2c7807ce0::t_22aae86c24bcea 1-96
+evals/group_a/eval_auth.py
+  s_cc18f2c7807ce0::t_22aae86c24bcea 1-68
+tests/test_api.py
+  s_cc18f2c7807ce0::t_38351bf1caa910 59-71,305
+evals/group_a/eval_readonly_write_blocked.py
+  s_cc18f2c7807ce0::t_4ad361606dbe4f 1-59
+db/roles.sql
+  s_cc18f2c7807ce0::t_d85abebd08ca07 1-25
+db/seed_demo.sql
+  s_cc18f2c7807ce0::t_72f26c6ba1bd16 1-11
+evals/run_all.py
+  s_cc18f2c7807ce0::t_22aae86c24bcea 1-51
+app/api/main.py
+  s_cc18f2c7807ce0::t_994efad2085f8b 20-22
+evals/group_a/eval_invalid_args.py
+  s_cc18f2c7807ce0::t_22aae86c24bcea 1-83
+evals/group_a/eval_readonly_rejects.py
+  s_cc18f2c7807ce0::t_4ad361606dbe4f 1-59
+evals/group_a/eval_sql_injection.py
+  s_cc18f2c7807ce0::t_4ad361606dbe4f 1-92
+tests/test_readonly_query.py
+  s_cc18f2c7807ce0::t_60b89970b314f5 1-236
+evals/group_a/eval_lifecycle.py
+  s_cc18f2c7807ce0::t_4ad361606dbe4f 1-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.2.0",
+  "base_commit_sha": "4b84807ace8f236db9a4889bbb80376a06879c0e",
+  "branch": "main",
+  "prompts": {
+    "s_cc18f2c7807ce0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cca6b2c1-aab4-4b55-9c97-b81a1df2000a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:e919c9814dff8690bdce807c01fe3ded6dc1301f2538df2329416a95635db102",
+      "total_additions": 2229,
+      "total_deletions": 15,
+      "accepted_lines": 2822,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_14a5587cb86879": {
+      "author": "Jahnavi Anusha <shanmukharj1343@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cc18f2c7807ce0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cca6b2c1-aab4-4b55-9c97-b81a1df2000a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:e919c9814dff8690bdce807c01fe3ded6dc1301f2538df2329416a95635db102",
+      "stats": {
+        "total_additions": 2229,
+        "total_deletions": 15,
+        "accepted_lines": 2822,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 4,
+            "total_deletions": 0,
+            "accepted_lines": 42,
+            "overriden_lines": 0
+          },
+          "app/api/main.py": {
+            "total_additions": 3,
+            "total_deletions": 1,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "app/guardrails/sql_validator.py": {
+            "total_additions": 269,
+            "total_deletions": 3,
+            "accepted_lines": 266,
+            "overriden_lines": 0
+          },
+          "app/service/models.py": {
+            "total_additions": 37,
+            "total_deletions": 0,
+            "accepted_lines": 37,
+            "overriden_lines": 0
+          },
+          "app/service/readonly_query.py": {
+            "total_additions": 192,
+            "total_deletions": 4,
+            "accepted_lines": 188,
+            "overriden_lines": 0
+          },
+          "db/roles.sql": {
+            "total_additions": 25,
+            "total_deletions": 0,
+            "accepted_lines": 25,
+            "overriden_lines": 0
+          },
+          "db/schema.sql": {
+            "total_additions": 136,
+            "total_deletions": 0,
+            "accepted_lines": 136,
+            "overriden_lines": 0
+          },
+          "db/seed_demo.sql": {
+            "total_additions": 11,
+            "total_deletions": 0,
+            "accepted_lines": 11,
+            "overriden_lines": 0
+          },
+          "docker-compose.yml": {
+            "total_additions": 5,
+            "total_deletions": 1,
+            "accepted_lines": 5,
+            "overriden_lines": 0
+          },
+          "evals/common.py": {
+            "total_additions": 212,
+            "total_deletions": 0,
+            "accepted_lines": 212,
+            "overriden_lines": 0
+          },
+          "evals/group_a/__init__.py": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "evals/group_a/eval_auth.py": {
+            "total_additions": 68,
+            "total_deletions": 0,
+            "accepted_lines": 68,
+            "overriden_lines": 0
+          },
+          "evals/group_a/eval_double_booking.py": {
+            "total_additions": 74,
+            "total_deletions": 0,
+            "accepted_lines": 74,
+            "overriden_lines": 0
+          },
+          "evals/group_a/eval_idempotency.py": {
+            "total_additions": 96,
+            "total_deletions": 0,
+            "accepted_lines": 96,
+            "overriden_lines": 0
+          },
+          "evals/group_a/eval_invalid_args.py": {
+            "total_additions": 83,
+            "total_deletions": 0,
+            "accepted_lines": 83,
+            "overriden_lines": 0
+          },
+          "evals/group_a/eval_lifecycle.py": {
+            "total_additions": 90,
+            "total_deletions": 1,
+            "accepted_lines": 89,
+            "overriden_lines": 0
+          },
+          "evals/group_a/eval_readonly_rejects.py": {
+            "total_additions": 59,
+            "total_deletions": 0,
+            "accepted_lines": 59,
+            "overriden_lines": 0
+          },
+          "evals/group_a/eval_readonly_write_blocked.py": {
+            "total_additions": 59,
+            "total_deletions": 0,
+            "accepted_lines": 59,
+            "overriden_lines": 0
+          },
+          "evals/group_a/eval_sql_injection.py": {
+            "total_additions": 92,
+            "total_deletions": 0,
+            "accepted_lines": 92,
+            "overriden_lines": 0
+          },
+          "evals/run_all.py": {
+            "total_additions": 51,
+            "total_deletions": 0,
+            "accepted_lines": 51,
+            "overriden_lines": 0
+          },
+          "pyproject.toml": {
+            "total_additions": 2,
+            "total_deletions": 0,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          },
+          "tests/conftest.py": {
+            "total_additions": 78,
+            "total_deletions": 3,
+            "accepted_lines": 78,
+            "overriden_lines": 0
+          },
+          "tests/test_api.py": {
+            "total_additions": 14,
+            "total_deletions": 0,
+            "accepted_lines": 417,
+            "overriden_lines": 0
+          },
+          "tests/test_mcp.py": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 163,
+            "overriden_lines": 0
+          },
+          "tests/test_readonly_query.py": {
+            "total_additions": 236,
+            "total_deletions": 0,
+            "accepted_lines": 236,
+            "overriden_lines": 0
+          },
+          "tests/test_sql_validator.py": {
+            "total_additions": 331,
+            "total_deletions": 2,
+            "accepted_lines": 329,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
