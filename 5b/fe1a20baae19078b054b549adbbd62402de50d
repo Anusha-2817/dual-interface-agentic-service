@@ -1,0 +1,311 @@
+evals/group_b/eval_step_cap.py
+  s_1c3d2813937e9f::t_4ce9499ebaa518 1-41
+app/api/main.py
+  s_1c3d2813937e9f::t_0ad8ece428598b 18,45
+evals/group_b/common_b.py
+  s_1c3d2813937e9f::t_fa0522020ed7f4 1-99
+.env.example
+  s_1c3d2813937e9f::t_5480dae0ae0d4c 55
+  s_1c3d2813937e9f::t_fa0522020ed7f4 52
+  s_1c3d2813937e9f::t_245786fa0419bf 39-51,53-54,56,74
+evals/group_b/eval_follow_up.py
+  s_1c3d2813937e9f::t_3b13831b4fb526 1-69
+app/service/__init__.py
+  s_1c3d2813937e9f::t_22c7ee6db053b6 3,35
+docker-compose.yml
+  s_1c3d2813937e9f::t_9ccece3bb7eecc 72-94,96-107
+  s_1c3d2813937e9f::t_5480dae0ae0d4c 95
+agent/loop.py
+  s_1c3d2813937e9f::t_43d563783bdae3 1-325
+Dockerfile
+  s_1c3d2813937e9f::t_9ccece3bb7eecc 1-2,25
+app/api/routes.py
+  s_1c3d2813937e9f::t_0ad8ece428598b 84-92
+.dockerignore
+  s_1c3d2813937e9f::t_9ccece3bb7eecc 1
+evals/group_b/eval_nl_booking.py
+  s_1c3d2813937e9f::t_a93eb792d03666 1-51
+evals/run_all.py
+  s_1c3d2813937e9f::t_f5c3f6ebd69c3d 9-13,25
+agent/cli.py
+  s_1c3d2813937e9f::t_43d563783bdae3 1-78
+evals/group_b/eval_tool_failure.py
+  s_1c3d2813937e9f::t_f58460c98009cb 1-58
+docker-compose.prod.yml
+  s_1c3d2813937e9f::t_5480dae0ae0d4c 10-11,28-32,39-40
+agent/llm.py
+  s_1c3d2813937e9f::t_593a4ff06a6aa2 203-204,222-236
+  s_1c3d2813937e9f::t_fa0522020ed7f4 38-41
+  s_1c3d2813937e9f::t_245786fa0419bf 1-27,30-37,42-202,205,207-218,261-272
+  s_1c3d2813937e9f::t_0d7fbd062ca70f 206,219-221,237-260
+pyproject.toml
+  s_1c3d2813937e9f::t_9ccece3bb7eecc 15-16,20
+deploy/Caddyfile
+  s_1c3d2813937e9f::t_5480dae0ae0d4c 11-16
+.gitignore
+  s_925c3e631b3b49::t_93fdb8e6a1e17f 8-10
+agent/server.py
+  s_1c3d2813937e9f::t_949338432136f1 1-2,4-17,19-25,28-29,31-58,60,68-82
+  s_1c3d2813937e9f::t_43d563783bdae3 3,30,59
+  s_1c3d2813937e9f::t_1a0f206f15c0d8 18,26-27,61-67
+docker-compose.override.yml
+  s_1c3d2813937e9f::t_9ccece3bb7eecc 5-7,15-17
+evals/group_b/eval_trace.py
+  s_1c3d2813937e9f::t_3b7c093d126d90 1-59
+app/service/conversations.py
+  s_1c3d2813937e9f::t_22c7ee6db053b6 1-234
+tests/test_agent.py
+  s_1c3d2813937e9f::t_1a0f206f15c0d8 1-14,18-25,28-160,162-174,176,178-208,211-212,214,216-269,297-324,334-338
+  s_1c3d2813937e9f::t_0d7fbd062ca70f 270-280
+  s_1c3d2813937e9f::t_593a4ff06a6aa2 281-296
+  s_1c3d2813937e9f::t_245786fa0419bf 325-333
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.2.0",
+  "base_commit_sha": "5bfe1a20baae19078b054b549adbbd62402de50d",
+  "branch": "main",
+  "prompts": {
+    "s_1c3d2813937e9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d29724a-be9d-4831-acc8-1e690c2d90f3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:26aedcf978f393f1f2bdb9332842ee5f3b300132f609452e928b82d73e86ce60",
+      "total_additions": 2187,
+      "total_deletions": 44,
+      "accepted_lines": 2262,
+      "overriden_lines": 14
+    },
+    "s_925c3e631b3b49": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b920eeb3-332e-47e8-a65a-346668e06480",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:91ca28cba060535e91910c37f204c844a719f35c92cf6b4601e6d25aec54ce31",
+      "total_additions": 28,
+      "total_deletions": 0,
+      "accepted_lines": 21,
+      "overriden_lines": 1
+    }
+  },
+  "humans": {
+    "h_14a5587cb86879": {
+      "author": "Jahnavi Anusha <shanmukharj1343@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_1c3d2813937e9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d29724a-be9d-4831-acc8-1e690c2d90f3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:26aedcf978f393f1f2bdb9332842ee5f3b300132f609452e928b82d73e86ce60",
+      "stats": {
+        "total_additions": 2187,
+        "total_deletions": 44,
+        "accepted_lines": 2262,
+        "overriden_lines": 14,
+        "files": {
+          ".dockerignore": {
+            "total_additions": 1,
+            "total_deletions": 2,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          ".env.example": {
+            "total_additions": 21,
+            "total_deletions": 2,
+            "accepted_lines": 19,
+            "overriden_lines": 0
+          },
+          "Dockerfile": {
+            "total_additions": 3,
+            "total_deletions": 1,
+            "accepted_lines": 39,
+            "overriden_lines": 0
+          },
+          "agent/cli.py": {
+            "total_additions": 79,
+            "total_deletions": 1,
+            "accepted_lines": 78,
+            "overriden_lines": 0
+          },
+          "agent/llm.py": {
+            "total_additions": 279,
+            "total_deletions": 8,
+            "accepted_lines": 270,
+            "overriden_lines": 2
+          },
+          "agent/loop.py": {
+            "total_additions": 325,
+            "total_deletions": 0,
+            "accepted_lines": 325,
+            "overriden_lines": 0
+          },
+          "agent/mcp_client.py": {
+            "total_additions": 72,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          },
+          "agent/runtime.py": {
+            "total_additions": 254,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          },
+          "agent/server.py": {
+            "total_additions": 91,
+            "total_deletions": 9,
+            "accepted_lines": 82,
+            "overriden_lines": 0
+          },
+          "app/api/main.py": {
+            "total_additions": 2,
+            "total_deletions": 1,
+            "accepted_lines": 63,
+            "overriden_lines": 0
+          },
+          "app/api/routes.py": {
+            "total_additions": 9,
+            "total_deletions": 0,
+            "accepted_lines": 100,
+            "overriden_lines": 0
+          },
+          "app/service/__init__.py": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 40,
+            "overriden_lines": 0
+          },
+          "app/service/conversations.py": {
+            "total_additions": 240,
+            "total_deletions": 6,
+            "accepted_lines": 234,
+            "overriden_lines": 0
+          },
+          "deploy/Caddyfile": {
+            "total_additions": 6,
+            "total_deletions": 0,
+            "accepted_lines": 34,
+            "overriden_lines": 0
+          },
+          "docker-compose.override.yml": {
+            "total_additions": 6,
+            "total_deletions": 2,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          "docker-compose.prod.yml": {
+            "total_additions": 9,
+            "total_deletions": 1,
+            "accepted_lines": 56,
+            "overriden_lines": 0
+          },
+          "docker-compose.yml": {
+            "total_additions": 37,
+            "total_deletions": 1,
+            "accepted_lines": 109,
+            "overriden_lines": 0
+          },
+          "evals/group_b/common_b.py": {
+            "total_additions": 101,
+            "total_deletions": 2,
+            "accepted_lines": 99,
+            "overriden_lines": 0
+          },
+          "evals/group_b/eval_follow_up.py": {
+            "total_additions": 69,
+            "total_deletions": 0,
+            "accepted_lines": 69,
+            "overriden_lines": 0
+          },
+          "evals/group_b/eval_nl_booking.py": {
+            "total_additions": 51,
+            "total_deletions": 0,
+            "accepted_lines": 51,
+            "overriden_lines": 0
+          },
+          "evals/group_b/eval_step_cap.py": {
+            "total_additions": 41,
+            "total_deletions": 0,
+            "accepted_lines": 41,
+            "overriden_lines": 0
+          },
+          "evals/group_b/eval_tool_failure.py": {
+            "total_additions": 58,
+            "total_deletions": 0,
+            "accepted_lines": 58,
+            "overriden_lines": 0
+          },
+          "evals/group_b/eval_trace.py": {
+            "total_additions": 59,
+            "total_deletions": 0,
+            "accepted_lines": 59,
+            "overriden_lines": 0
+          },
+          "evals/run_all.py": {
+            "total_additions": 6,
+            "total_deletions": 1,
+            "accepted_lines": 56,
+            "overriden_lines": 0
+          },
+          "pyproject.toml": {
+            "total_additions": 3,
+            "total_deletions": 1,
+            "accepted_lines": 25,
+            "overriden_lines": 0
+          },
+          "tests/test_agent.py": {
+            "total_additions": 363,
+            "total_deletions": 4,
+            "accepted_lines": 321,
+            "overriden_lines": 12
+          }
+        }
+      }
+    },
+    "s_925c3e631b3b49": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b920eeb3-332e-47e8-a65a-346668e06480",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:91ca28cba060535e91910c37f204c844a719f35c92cf6b4601e6d25aec54ce31",
+      "stats": {
+        "total_additions": 28,
+        "total_deletions": 0,
+        "accepted_lines": 21,
+        "overriden_lines": 1,
+        "files": {
+          ".env.example": {
+            "total_additions": 7,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          ".env.production": {
+            "total_additions": 18,
+            "total_deletions": 0,
+            "accepted_lines": 17,
+            "overriden_lines": 1
+          },
+          ".gitignore": {
+            "total_additions": 3,
+            "total_deletions": 0,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
