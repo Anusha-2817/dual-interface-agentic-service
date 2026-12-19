@@ -1,0 +1,28 @@
+# Mounted by docker-compose.prod.yml. DOMAIN and ACME_EMAIL come from .env.
+# Caddy obtains and renews the TLS certificate itself (needs ports 80 and 443
+# open and an A/AAAA record for DOMAIN pointing at this VM).
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# REST API, /mcp (Streamable HTTP, JSON responses) and /health.
+	reverse_proxy app:8000 {
+		health_uri /health
+		health_interval 15s
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

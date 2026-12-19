@@ -1,3 +1,16 @@
+# Base stack: Postgres + the app (REST API and /mcp). Publishes no host ports.
+#
+#   Local dev:   docker compose up --build
+#                (docker-compose.override.yml is loaded automatically and binds
+#                 db to 127.0.0.1:5433 and the app to 127.0.0.1:8000)
+#   Production:  docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#                (no override file: only Caddy on 80/443 is reachable; see docs/DEPLOY.md)
+#
+# Every secret comes from the environment (.env next to this file, never
+# committed). Compose refuses to start if a required one is missing.
+# Passwords are embedded in connection URLs, so keep them URL-safe
+# (letters, digits, - and _), e.g. python -c "import secrets; print(secrets.token_urlsafe(32))".
+
 services:
   db:
     image: postgres:16-alpine
@@ -6,14 +19,11 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-scheduler}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env and set POSTGRES_PASSWORD}
-      # Read by db/init.sql (\getenv) to create the app_rw and app_ro roles.
+      # Read by db/roles.sql (\getenv) to create the app_rw and app_ro roles.
       APP_RW_PASSWORD: ${APP_RW_PASSWORD:?set APP_RW_PASSWORD in .env}
       APP_RO_PASSWORD: ${APP_RO_PASSWORD:?set APP_RO_PASSWORD in .env}
       TZ: UTC
       PGTZ: UTC
-    ports:
-      # Bound to localhost only; the host port defaults to 5433 to avoid a local Postgres.
-      - "127.0.0.1:${DB_HOST_PORT:-5433}:5432"
     volumes:
       # Run in name order, once, on the first start of an empty volume, and
       # only against POSTGRES_DB. The test database never gets the demo seed.
@@ -29,6 +39,35 @@ services:
       timeout: 3s
       retries: 12
       start_period: 10s
+
+  app:
+    build: .
+    image: scheduler-app:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    # Explicit list, not env_file: the app never sees the Postgres superuser
+    # password or DATABASE_ADMIN_URL. The URLs point at the db service, not at
+    # the host-side DATABASE_URL in .env (which is for pytest).
+    environment:
+      DATABASE_URL: postgresql://app_rw:${APP_RW_PASSWORD}@db:5432/${POSTGRES_DB:-scheduler}
+      DATABASE_URL_RO: postgresql://app_ro:${APP_RO_PASSWORD}@db:5432/${POSTGRES_DB:-scheduler}
+      API_KEY: ${API_KEY:?set API_KEY in .env}
+      DB_POOL_MIN_SIZE: ${DB_POOL_MIN_SIZE:-1}
+      DB_POOL_MAX_SIZE: ${DB_POOL_MAX_SIZE:-10}
+      DB_POOL_TIMEOUT: ${DB_POOL_TIMEOUT:-10}
+      DB_POOL_MAX_IDLE: ${DB_POOL_MAX_IDLE:-300}
+      DB_POOL_MAX_LIFETIME: ${DB_POOL_MAX_LIFETIME:-1800}
+      DB_STATEMENT_TIMEOUT_MS: ${DB_STATEMENT_TIMEOUT_MS:-5000}
+      READONLY_QUERY_TIMEOUT_MS: ${READONLY_QUERY_TIMEOUT_MS:-2000}
+      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-}
+      MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-}
+      # Each worker has its own pools: max DB connections = 2 x workers x DB_POOL_MAX_SIZE.
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+    expose:
+      - "8000"
+    # Healthcheck is defined in the Dockerfile (GET /health).
 
 volumes:
   pgdata:

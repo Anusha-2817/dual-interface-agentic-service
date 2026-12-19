@@ -1,0 +1,13 @@
+# Local development only. Docker Compose loads this file automatically with
+# plain `docker compose up`; production names its files with -f, so this one
+# is never used there.
+#
+# Both ports are bound to 127.0.0.1 only: pytest reaches Postgres on
+# DB_HOST_PORT, and the evals reach the app on APP_HOST_PORT.
+services:
+  db:
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-5433}:5432"
+  app:
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8000}:8000"

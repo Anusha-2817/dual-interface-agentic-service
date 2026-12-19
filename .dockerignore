@@ -1,0 +1,18 @@
+# Only pyproject.toml and app/ are copied into the image; keep the build
+# context small and never send secrets to the Docker daemon.
+.env
+.env.*
+!.env.example
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests
+evals
+docs
+agent
+db
+deploy
+*.md
+docker-compose*.yml

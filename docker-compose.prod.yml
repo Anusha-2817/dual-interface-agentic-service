@@ -1,0 +1,48 @@
+# Production overlay. Use it together with the base file, never on its own:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# (or put COMPOSE_FILE=docker-compose.yml:docker-compose.prod.yml in .env and
+# run plain `docker compose up -d --build`).
+#
+# Neither db nor app publishes a host port. Caddy is the only thing reachable
+# from outside: it gets a Let's Encrypt certificate for $DOMAIN and proxies
+# every request to app:8000 over the internal compose network.
+services:
+  app:
+    environment:
+      # Only Caddy can reach the app (no host port), so trust its X-Forwarded-*.
+      FORWARDED_ALLOW_IPS: "*"
+      # DNS-rebinding protection for /mcp: only the public hostname is accepted.
+      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-${DOMAIN:?set DOMAIN in .env}}
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  db:
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data       # certificates: keep this volume
+      - caddy_config:/config
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:
