@@ -81,6 +81,15 @@ def run_readonly_query(body: ReadOnlyQueryIn) -> ReadOnlyQueryResult:
     return service.run_readonly_query(body, actor=REST_ACTOR)
 
 
+conversation_router = APIRouter(prefix="/conversations", tags=["agent"])
+
+
+@conversation_router.get("/{conversation_id}/trace", response_model=service.conversations.Trace)
+def conversation_trace(conversation_id: UUID) -> service.conversations.Trace:
+    """Every agent step recorded for the conversation, oldest first."""
+    return service.conversations.get_trace(conversation_id)
+
+
 health_router = APIRouter(tags=["health"])
 
 

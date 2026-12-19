@@ -12,10 +12,12 @@ dependencies = [
     "mcp>=2.3,<3",
     # SQL parser for the read-only query guardrail (app/guardrails/sql_validator.py).
     "sqlglot>=30.4,<31",
+    # The agent's LLM client (agent/llm.py).
+    "httpx>=0.28",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "httpx>=0.28"]
+dev = ["pytest>=8"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,4 +1,4 @@
-# Only pyproject.toml and app/ are copied into the image; keep the build
+# Only pyproject.toml, app/ and agent/ are copied into the image; keep the build
 # context small and never send secrets to the Docker daemon.
 .env
 .env.*
@@ -11,7 +11,6 @@
 tests
 evals
 docs
-agent
 db
 deploy
 *.md

@@ -6,6 +6,11 @@
 Each eval is a standalone script (evals/<group>/eval_*.py) that prints
 PASS/FAIL lines and exits non-zero on failure. They run against a live server:
 EVAL_BASE_URL (default http://127.0.0.1:8000) with EVAL_API_KEY or API_KEY.
+
+Group B (agent): the real-LLM evals call the agent service at EVAL_AGENT_URL
+(default http://127.0.0.1:8001); the FakeLLM evals run the loop in-process
+against EVAL_BASE_URL/mcp and need DATABASE_URL for that server's database.
+See evals/group_b/common_b.py.
 """
 
 from __future__ import annotations
@@ -17,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EVALS = ROOT / "evals"
-GROUPS = ("group_a",)  # group_b (agent) arrives with the agent runtime
+GROUPS = ("group_a", "group_b")
 
 
 def main(argv: list[str]) -> int:

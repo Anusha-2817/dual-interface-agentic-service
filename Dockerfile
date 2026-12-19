@@ -1,4 +1,5 @@
-# App image: FastAPI REST API + MCP endpoint (/mcp) on one uvicorn server.
+# One image, two services: the app (FastAPI REST API + MCP endpoint at /mcp)
+# is the default CMD; docker-compose.yml runs the agent from it with its own command.
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -21,6 +22,7 @@ RUN groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
 
 COPY app ./app
+COPY agent ./agent
 
 USER app:app
 EXPOSE 8000

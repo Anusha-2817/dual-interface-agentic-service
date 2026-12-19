@@ -7,7 +7,8 @@
 #
 # Neither db nor app publishes a host port. Caddy is the only thing reachable
 # from outside: it gets a Let's Encrypt certificate for $DOMAIN and proxies
-# every request to app:8000 over the internal compose network.
+# requests to app:8000 (REST, /mcp) and agent:8001 (/agent/*) over the
+# internal compose network.
 services:
   app:
     environment:
@@ -24,11 +25,18 @@ services:
   db:
     logging: *logging
 
+  agent:
+    environment:
+      FORWARDED_ALLOW_IPS: "*"
+    logging: *logging
+
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
     depends_on:
       app:
+        condition: service_healthy
+      agent:
         condition: service_healthy
     environment:
       DOMAIN: ${DOMAIN:?set DOMAIN in .env}

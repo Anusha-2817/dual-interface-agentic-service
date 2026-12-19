@@ -1,6 +1,6 @@
 """Shared service layer. REST and MCP are thin wrappers over these functions."""
 
-from . import health
+from . import conversations, health
 from .appointments import (
     BookResult,
     add_member,
@@ -32,7 +32,7 @@ from .models import (
 list = list_appointments  # noqa: A001
 
 __all__ = [
-    "book", "book_idempotent", "BookResult", "health", "cancel", "reschedule", "add_member", "remove_member", "get", "list", "list_appointments",
+    "conversations", "book", "book_idempotent", "BookResult", "health", "cancel", "reschedule", "add_member", "remove_member", "get", "list", "list_appointments",
     "run_readonly_query", "ReadOnlyQueryIn", "ReadOnlyQueryResult",
     "Appointment", "BookAppointmentIn", "CancelAppointmentIn", "GetAppointmentIn",
     "ListAppointmentsIn", "MemberBody", "MemberChangeIn", "RescheduleAppointmentIn", "RescheduleBody",

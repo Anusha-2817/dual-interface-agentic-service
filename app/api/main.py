@@ -15,7 +15,7 @@ from app.mcp.server import build_mcp_server, mcp_routes
 
 from .auth import ApiKeyMiddleware
 from .errors import install_error_handlers
-from .routes import health_router, query_router, router
+from .routes import conversation_router, health_router, query_router, router
 
 # Exact paths served without the API key. The interactive docs page loads only
 # /openapi.json; "Try it out" calls still need the key.
@@ -42,6 +42,7 @@ def create_app(*, api_key: str | None = None) -> FastAPI:
     app.include_router(health_router)
     app.include_router(router)
     app.include_router(query_router)
+    app.include_router(conversation_router)
     # Streamable HTTP endpoint served at exactly /mcp, so clients get no
     # /mcp -> /mcp/ redirect (which breaks behind TLS-terminating proxies).
     app.router.routes.extend(routes)

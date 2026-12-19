@@ -8,6 +8,12 @@
 {$DOMAIN} {
 	encode zstd gzip
 
+	# The agent runtime: POST /agent/chat (same X-API-Key). An agent turn can
+	# take tens of seconds, well within Caddy's default (no) response timeout.
+	handle /agent/* {
+		reverse_proxy agent:8001
+	}
+
 	# REST API, /mcp (Streamable HTTP, JSON responses) and /health.
 	reverse_proxy app:8000 {
 		health_uri /health
