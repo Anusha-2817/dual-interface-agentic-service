@@ -14,8 +14,11 @@ services:
     environment:
       # Only Caddy can reach the app (no host port), so trust its X-Forwarded-*.
       FORWARDED_ALLOW_IPS: "*"
-      # DNS-rebinding protection for /mcp: only the public hostname is accepted.
-      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-${DOMAIN:?set DOMAIN in .env}}
+      # DNS-rebinding protection for /mcp: only these Host headers are accepted.
+      # Default: the public hostname, plus app:8000 for the agent service, which
+      # calls http://app:8000/mcp over the internal network. Set
+      # MCP_ALLOWED_HOSTS in .env to override the whole list.
+      MCP_ALLOWED_HOSTS: ${MCP_ALLOWED_HOSTS:-${DOMAIN:?set DOMAIN in .env},app:8000}
     logging: &logging
       driver: json-file
       options:

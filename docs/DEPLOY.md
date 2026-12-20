@@ -1,13 +1,16 @@
 # Deploying to a fresh Linux VM
 
-This deploys the **db** (Postgres) and **app** (REST API + MCP at `/mcp`)
-services behind **Caddy**, which terminates HTTPS with a Let's Encrypt
-certificate. The agent service is not part of this deployment yet.
+This deploys the **db** (Postgres), **app** (REST API + MCP at `/mcp`) and
+**agent** (`/agent/chat`) services behind **Caddy**, which terminates HTTPS
+with a Let's Encrypt certificate.
 
 ```
-Internet ──443/80──▶ caddy ──http──▶ app:8000 ──▶ db:5432
-                     (only published ports)   (internal compose network only)
+Internet ──443/80──▶ caddy ──/agent/*──▶ agent:8001 ──MCP──▶ app:8000 ──▶ db:5432
+                     (only published      everything else ──▶ app:8000
+                      ports)              (internal compose network only)
 ```
+
+The agent also needs `LLM_API_KEY` (and optionally `LLM_MODEL`) in `.env`.
 
 Files involved:
 

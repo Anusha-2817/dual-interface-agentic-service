@@ -8,3 +8,4 @@ caddy-root.crt
 # Every env file except the template (holds secrets).
 .env.*
 !.env.example
+*.egg-info/
