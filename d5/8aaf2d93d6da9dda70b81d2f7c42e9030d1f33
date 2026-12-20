@@ -1,0 +1,116 @@
+pyproject.toml
+  s_1c3d2813937e9f::t_76e44eecb3829c 22-25
+.gitignore
+  s_1c3d2813937e9f::t_24949def8258f4 11
+docker-compose.prod.yml
+  s_1c3d2813937e9f::t_f0f7048b63d8d1 17-21
+README.md
+  s_1c3d2813937e9f::t_815afc5abf3fc4 1-310
+docs/DEPLOY.md
+  s_1c3d2813937e9f::t_815afc5abf3fc4 3-5,8-10,13-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "2.2.0",
+  "base_commit_sha": "d58aaf2d93d6da9dda70b81d2f7c42e9030d1f33",
+  "branch": "main",
+  "prompts": {
+    "s_1c3d2813937e9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d29724a-be9d-4831-acc8-1e690c2d90f3",
+        "model": "claude/unknown-model"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:d9571fedc09f604daba7af7435f7047aad70ced777d696f1f2c743507c1f756c",
+      "total_additions": 393,
+      "total_deletions": 8,
+      "accepted_lines": 734,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_14a5587cb86879": {
+      "author": "Jahnavi Anusha <shanmukharj1343@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_1c3d2813937e9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d29724a-be9d-4831-acc8-1e690c2d90f3",
+        "model": "claude/unknown-model"
+      },
+      "human_author": "Jahnavi Anusha <shanmukharj1343@gmail.com>",
+      "messages_url": "cas:d9571fedc09f604daba7af7435f7047aad70ced777d696f1f2c743507c1f756c",
+      "stats": {
+        "total_additions": 393,
+        "total_deletions": 8,
+        "accepted_lines": 734,
+        "overriden_lines": 0,
+        "files": {
+          ".gitignore": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "README.md": {
+            "total_additions": 311,
+            "total_deletions": 1,
+            "accepted_lines": 310,
+            "overriden_lines": 0
+          },
+          "docker-compose.prod.yml": {
+            "total_additions": 5,
+            "total_deletions": 2,
+            "accepted_lines": 59,
+            "overriden_lines": 0
+          },
+          "docs/DEPLOY.md": {
+            "total_additions": 8,
+            "total_deletions": 5,
+            "accepted_lines": 271,
+            "overriden_lines": 0
+          },
+          "pyproject.toml": {
+            "total_additions": 4,
+            "total_deletions": 0,
+            "accepted_lines": 29,
+            "overriden_lines": 0
+          },
+          "scheduler.egg-info/PKG-INFO": {
+            "total_additions": 14,
+            "total_deletions": 0,
+            "accepted_lines": 14,
+            "overriden_lines": 0
+          },
+          "scheduler.egg-info/SOURCES.txt": {
+            "total_additions": 36,
+            "total_deletions": 0,
+            "accepted_lines": 36,
+            "overriden_lines": 0
+          },
+          "scheduler.egg-info/dependency_links.txt": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "scheduler.egg-info/requires.txt": {
+            "total_additions": 11,
+            "total_deletions": 0,
+            "accepted_lines": 11,
+            "overriden_lines": 0
+          },
+          "scheduler.egg-info/top_level.txt": {
+            "total_additions": 2,
+            "total_deletions": 0,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
