@@ -1,0 +1,44 @@
+:root {
+  --bg: #f7f7f8; --panel: #fff; --text: #1d1d1f; --muted: #6b6b73;
+  --border: #dcdce0; --accent: #2f5bd3; --error: #b3261e; --ok: #1e7b34;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--panel); }
+header h1 { font-size: 1.1rem; margin: 0; }
+header #conv-label { flex: 1; font-size: .85rem; font-family: ui-monospace, monospace; }
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); min-height: 0; }
+#chat { display: flex; flex-direction: column; min-height: 0; padding: 12px 16px; }
+#messages { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+#messages li { max-width: 85%; padding: 8px 12px; border-radius: 10px; white-space: pre-wrap; word-wrap: break-word; line-height: 1.4; }
+#messages li.user { align-self: flex-end; background: var(--accent); color: #fff; }
+#messages li.agent { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); }
+#messages li.pending { color: var(--muted); font-style: italic; }
+#chat-form { display: flex; gap: 8px; margin-top: 8px; }
+#chat-form textarea { flex: 1; resize: vertical; font: inherit; padding: 8px; border: 1px solid var(--border); border-radius: 8px; }
+button { font: inherit; padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); cursor: pointer; }
+button[type=submit] { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+#trace { border-left: 1px solid var(--border); background: var(--panel); padding: 12px 16px; overflow-y: auto; }
+#trace h2 { font-size: 1rem; margin: 0 0 8px; }
+#steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+#steps li { border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: .85rem; }
+#steps .head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+#steps .name { font-weight: 600; font-family: ui-monospace, monospace; }
+#steps .badge { font-size: .75rem; padding: 1px 6px; border-radius: 6px; border: 1px solid currentColor; }
+#steps .badge.ok { color: var(--ok); }
+#steps .badge.error, #steps .badge.rejected { color: var(--error); }
+#steps .latency { color: var(--muted); margin-left: auto; }
+#steps details { margin-top: 4px; }
+#steps pre { margin: 4px 0 0; padding: 6px; background: var(--bg); border-radius: 6px; overflow-x: auto; max-height: 240px; font-size: .78rem; }
+#steps .run-sep { border: none; padding: 0; color: var(--muted); font-size: .75rem; }
+.muted { color: var(--muted); }
+.error { color: var(--error); margin: 6px 0; }
+dialog { border: 1px solid var(--border); border-radius: 10px; padding: 20px; max-width: 420px; width: 90%; }
+dialog h2 { margin-top: 0; }
+dialog input { width: 100%; padding: 8px; font: inherit; margin-bottom: 8px; }
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
+  #trace { border-left: none; border-top: 1px solid var(--border); }
+}

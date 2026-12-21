@@ -1,0 +1,23 @@
+# Local development only (docker-compose.override.yml). Puts the app and the
+# agent on one origin, so the web UI at /ui can call /agent/chat and
+# /conversations/... the same way it does behind the production Caddyfile.
+# Listens on 8080 in the container; published on 127.0.0.1:8088
+# (UI_HOST_PORT). Plain HTTP, no certificates.
+{
+	auto_https off
+	admin off
+}
+
+:8080 {
+	handle /agent/* {
+		reverse_proxy agent:8001
+	}
+
+	reverse_proxy app:8000
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}

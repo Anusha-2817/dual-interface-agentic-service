@@ -16,10 +16,12 @@ from app.mcp.server import build_mcp_server, mcp_routes
 from .auth import ApiKeyMiddleware
 from .errors import install_error_handlers
 from .routes import conversation_router, health_router, query_router, router
+from .ui import UI_PATHS, ui_router
 
 # Exact paths served without the API key. The interactive docs page loads only
-# /openapi.json; "Try it out" calls still need the key.
-PUBLIC_PATHS = ("/health", "/docs", "/openapi.json")
+# /openapi.json; "Try it out" calls still need the key. The /ui page and its
+# two static files are public too; the page sends the key on every API call.
+PUBLIC_PATHS = ("/health", "/docs", "/openapi.json", *UI_PATHS)
 
 
 def create_app(*, api_key: str | None = None) -> FastAPI:
@@ -43,6 +45,7 @@ def create_app(*, api_key: str | None = None) -> FastAPI:
     app.include_router(router)
     app.include_router(query_router)
     app.include_router(conversation_router)
+    app.include_router(ui_router)
     # Streamable HTTP endpoint served at exactly /mcp, so clients get no
     # /mcp -> /mcp/ redirect (which breaks behind TLS-terminating proxies).
     app.router.routes.extend(routes)

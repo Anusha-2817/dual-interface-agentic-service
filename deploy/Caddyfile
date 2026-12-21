@@ -14,7 +14,11 @@
 		reverse_proxy agent:8001
 	}
 
-	# REST API, /mcp (Streamable HTTP, JSON responses) and /health.
+	# REST API, /mcp (Streamable HTTP, JSON responses), /health and the web UI
+	# (/ui, /ui/app.js, /ui/ui.css). The app sets the UI's own CSP and security
+	# headers; the header block below does not touch them. The UI calls
+	# /agent/chat and /conversations/... on this same origin, so its
+	# connect-src 'self' covers both upstreams.
 	reverse_proxy app:8000 {
 		health_uri /health
 		health_interval 15s

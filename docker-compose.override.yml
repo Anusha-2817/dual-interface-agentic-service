@@ -15,3 +15,18 @@ services:
   agent:
     ports:
       - "127.0.0.1:${AGENT_HOST_PORT:-8001}:8001"
+
+  # Same-origin front for the web UI: http://127.0.0.1:8088/ui routes
+  # /agent/* to the agent and everything else to the app, like production.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+      agent:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${UI_HOST_PORT:-8088}:8080"
+    volumes:
+      - ./deploy/Caddyfile.local:/etc/caddy/Caddyfile:ro

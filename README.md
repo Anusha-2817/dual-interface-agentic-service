@@ -14,7 +14,8 @@ SQL is parameterized everywhere, and a read-only SQL tool lets the agent (or
 you) run validated `SELECT`s under a SELECT-only role.
 
 **Live:** `https://139-59-91-80.sslip.io`. REST, `/mcp`, `/agent/chat`
-and `/conversations/{id}/trace`; interactive docs at `/docs`. The API key is
+and `/conversations/{id}/trace`; interactive docs at `/docs`; a minimal chat
+UI at `/ui`. The API key is
 provided in the submission email.
 
 ---
@@ -22,7 +23,7 @@ provided in the submission email.
 ## Architecture
 
 ```
-                         X-API-Key on every route except /health and /docs
+                  X-API-Key on every route except /health, /docs and /ui
                                             │
  ┌──────────┐  HTTPS   ┌────────┐   /agent/*   ┌───────────────────────────────┐
  │  client  │ ───────▶ │ Caddy  │ ───────────▶ │ agent  (agent/)               │
@@ -56,7 +57,8 @@ provided in the submission email.
 | Path | What it is |
 |---|---|
 | `app/service/` | Business logic: `appointments.py`, `readonly_query.py`, `conversations.py` (agent memory, trace) |
-| `app/api/` | REST routes and the API-key middleware; mounts the MCP app at `/mcp` |
+| `app/api/` | REST routes and the API-key middleware; mounts the MCP app at `/mcp`; `ui.py` serves the web UI |
+| `app/ui/` | The web UI: `index.html`, `app.js`, `ui.css` (static, no build step) |
 | `app/mcp/server.py` | One MCP tool per service function; schemas come from the same pydantic models |
 | `app/guardrails/sql_validator.py` | sqlglot checks for the read-only query tool |
 | `agent/llm.py` | Provider-agnostic `chat(messages, tools)`, plus `FakeLLM` for tests |
@@ -83,7 +85,7 @@ Every LLM call and every tool call is a row in `agent_steps` (reasoning
 summary, tool, arguments, result, latency, status `ok` / `error` /
 `rejected`); `GET /conversations/{id}/trace` returns them as JSON. Each
 message and step write also adds an `audit_log` row in the same transaction.
-Cancel confirmation and a UI are out of scope.
+Cancel confirmation is out of scope.
 
 ---
 
@@ -104,6 +106,7 @@ Locally `docker-compose.override.yml` publishes, on 127.0.0.1 only:
 |---|---|
 | app (REST, `/mcp`, `/docs`) | http://127.0.0.1:8000 |
 | agent (`/agent/chat`) | http://127.0.0.1:8001 |
+| web UI (Caddy in front of app + agent) | http://127.0.0.1:8088/ui |
 | Postgres | 127.0.0.1:5433 |
 
 The database is seeded with four demo users (`db/seed_demo.sql`):
@@ -129,6 +132,43 @@ docker compose up -d db
 pytest                       # ~320 tests; creates and uses a separate "<db>_test" database
 ```
 
+### Web UI (`/ui`)
+
+A single page served by the app container: plain HTML, CSS and JavaScript,
+no build step and nothing loaded from other sites. Open `<base>/ui`.
+
+* **API key.** The page asks for it on load and checks it with a harmless
+  read. It is kept in a JavaScript variable only (not in `localStorage`,
+  cookies or the URL), so a reload asks again. "Change key" replaces it.
+* **Chat.** Each message is `POST /agent/chat`; the returned
+  `conversation_id` is sent with the next message, so follow-ups ("move it to
+  Friday") work. "New conversation" clears the chat and trace and starts over.
+* **Trace panel.** After every reply the page calls
+  `GET /conversations/{id}/trace` and lists each step, grouped by turn: tool
+  name (or "LLM call"), status, latency, reasoning summary, error, and the
+  arguments and result (expandable).
+* **Errors** are shown in plain words: a rejected key (401) reopens the key
+  prompt; no answer within 180 s, or a 504 from the proxy, is reported as a
+  timeout; a 429, or an LLM step that failed with `quota_exhausted`, as a
+  quota or rate limit; `step_cap` and other LLM failures have their own
+  messages.
+* **Security.** `/ui`, `/ui/app.js` and `/ui/ui.css` are the only public
+  additions (exact paths, like `/docs`); they hold no data and are not in the
+  OpenAPI schema. They are sent with `Content-Security-Policy: default-src
+  'self'` (also `script-src`, `style-src`, `connect-src 'self'`,
+  `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'none'`), plus
+  `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` and
+  `Referrer-Policy: no-referrer`. Server text is inserted as text, never as
+  HTML. Tests: `tests/test_ui.py`.
+* **Same origin.** The page calls `/agent/chat` and `/conversations/...` on
+  the origin it was loaded from. In production Caddy puts both on one origin.
+  Locally, `docker-compose.override.yml` adds a small Caddy proxy
+  (`deploy/Caddyfile.local`) that does the same: open
+  **http://127.0.0.1:8088/ui** (`/agent/*` goes to the agent, everything else
+  to the app). `http://127.0.0.1:8000/ui` also loads, but its chat box gets a
+  404 because the agent is not on that origin. The override file is never
+  used in production, so the live site is unchanged.
+
 ---
 
 ## Environment variables
@@ -153,7 +193,7 @@ All are documented in [.env.example](.env.example). `.env` is git-ignored.
 | `LLM_TIMEOUT_S`, `LLM_MAX_RETRIES` | agent | Per-request read timeout (default 120) and retries on 429/5xx (default 2) |
 | `AGENT_MAX_STEPS` | agent | LLM calls per user turn before the loop stops (default 6) |
 | `DOMAIN`, `ACME_EMAIL` | caddy (prod) | Public hostname and Let's Encrypt contact |
-| `DB_HOST_PORT`, `APP_HOST_PORT`, `AGENT_HOST_PORT` | local dev | Host ports (127.0.0.1 only) |
+| `DB_HOST_PORT`, `APP_HOST_PORT`, `AGENT_HOST_PORT`, `UI_HOST_PORT` | local dev | Host ports (127.0.0.1 only; UI proxy default 8088) |
 | `DATABASE_URL`, `DATABASE_URL_RO`, `DATABASE_ADMIN_URL` | pytest, evals | Host-side URLs; tests switch them to the `_test` database |
 | `EVAL_BASE_URL`, `EVAL_AGENT_URL`, `EVAL_API_KEY` | evals | Target server, agent and key |
 

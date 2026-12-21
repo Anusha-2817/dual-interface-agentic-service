@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scheduling agent</title>
+  <link rel="stylesheet" href="/ui/ui.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <dialog id="key-dialog">
+    <form id="key-form" method="dialog">
+      <h2>API key</h2>
+      <p>Enter the API key. It is kept in this tab's memory only and is lost when you reload.</p>
+      <input id="key-input" type="password" autocomplete="off" required aria-label="API key">
+      <p id="key-error" class="error" role="alert" hidden></p>
+      <button type="submit">Continue</button>
+    </form>
+  </dialog>
+
+  <header>
+    <h1>Scheduling agent</h1>
+    <span id="conv-label" class="muted">New conversation</span>
+    <button id="new-conv" type="button">New conversation</button>
+    <button id="change-key" type="button">Change key</button>
+  </header>
+
+  <main>
+    <section id="chat" aria-label="Chat">
+      <ol id="messages" aria-live="polite"></ol>
+      <p id="status" class="error" role="alert" hidden></p>
+      <form id="chat-form">
+        <textarea id="chat-input" rows="2" maxlength="4000" required
+                  placeholder="e.g. Book a 30 minute sync for Alice Organizer with Bob Member tomorrow at 14:00 UTC"
+                  aria-label="Message"></textarea>
+        <button id="send" type="submit">Send</button>
+      </form>
+    </section>
+
+    <aside id="trace" aria-label="Trace">
+      <h2>Trace</h2>
+      <p id="trace-empty" class="muted">Steps appear here after each reply.</p>
+      <ol id="steps"></ol>
+    </aside>
+  </main>
+</body>
+</html>
